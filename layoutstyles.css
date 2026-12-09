@@ -1,0 +1,4 @@
+.common {box-sizing: border-box;}
+.header {margin-bottom: 24px;}
+.leftmenu, .rightmenu {padding: 1rem; border-left: 3px solid #bc0f54;}
+.footer {margin-top: 2rem; text-align: center; color: #683747;}

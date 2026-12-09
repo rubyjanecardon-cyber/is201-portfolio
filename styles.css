@@ -1,0 +1,100 @@
+/* General website styling */
+body {
+    background-color: #fffafa;
+    font-family: Arial, sans-serif;
+    color: #201f1f;
+    margin: 40px;
+}
+
+h1 {
+    color: #ea0e19;
+    text-align: center;
+}
+
+h2 {
+    color: #f05073;
+}
+
+h3 {
+    color: #bc0f54;
+}
+
+p {
+    line-height: 1.6;
+}
+/* Image styling */
+img {
+    display: block;
+    margin: 20px auto;
+    border-radius: 10px;
+    max-width: 100%;
+}
+
+/* Link styling */
+a {
+    color: hwb(341 6% 20%);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    color: #cd094b;
+    text-decoration: underline;
+}
+
+/* List styling */
+li {
+    margin-bottom: 8px;
+}
+
+
+.content-section {
+    background-color: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #d5dce3;
+    font-size: 16px;
+}
+
+/* Highlighted text */
+.highlight {
+    color: #c40b36;
+    font-weight: bold;
+}
+
+/* Heading background styling */
+h1 {
+    background-image:
+        linear-gradient(rgba(196, 11, 54, 0.55), rgba(234, 14, 25, 0.55)),
+        url("portfolio.jpg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    color: white;
+    text-align: center;
+    padding: 50px;
+    border-radius: 10px;
+    text-shadow: 1px 1px 4px black;
+}
+
+/* Navigation positioning */
+.navigation {
+    position: absolute;
+    top: 10px;
+    right: 40px;
+    z-index: 10;
+    background-color: white;
+    padding: 10px 15px;
+    border: 1px solid #d5dce3;
+    border-radius: 10px;
+}body {max-width: 960px; margin: 24px auto; padding: 0 18px; line-height: 1.5;}
+.navigation {position: static; width: fit-content; margin-left: auto;}
+h1, h2, h3 {font-family: Georgia, serif;}
+h2 {color: #96304e;}
+.content-section {position: relative;}
+.video, .dashboard {display: block; width: 100%; border: 0;}
+.video {aspect-ratio: 16 / 9;}
+.dashboard {height: 760px;}

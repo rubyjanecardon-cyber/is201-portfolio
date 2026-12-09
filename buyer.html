@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Buying Desk · Ruby Cardon</title>
+<style>
+* {box-sizing:border-box} body {background:#fffafa;color:#392631;font:1rem/1.6 system-ui,sans-serif;margin:2rem auto;padding:0 1.25rem;max-width:48rem}
+h1,h2 {font-family:Georgia,serif;color:#782444} h1 {font-size:clamp(2.5rem,8vw,4.5rem);line-height:1;margin:2rem 0 1rem}
+fieldset,output {background:white;border:1px solid #d9c2ca;padding:1.25rem;border-radius:.5rem} label {display:block;margin:.8rem 0} input {width:4rem;padding:.4rem} button {padding:.7rem 1rem;background:#782444;color:white;border:0;border-radius:.4rem;font-weight:bold;cursor:pointer} a {color:#782444} output {display:block;margin:1rem 0} output:empty {display:none}
+</style></head><body>
+<nav><a href="about.html">About Me</a> · <a href="index.html">Home</a></nav>
+<h1>The Buying Desk</h1><p>You’re buying for a pop-up boutique. Spend up to $500 on inventory for the weekend. Leftover pieces earn nothing. Can you turn a profit?</p>
+<form id="order"><fieldset><legend>Plan your order</legend>
+<label>Weekend forecast <select id="weather"><option>Sunny</option><option>Rainy</option><option>Cool</option></select></label>
+<div id="items"></div><p id="budget" aria-live="polite"></p><button>Open the shop</button> <button type="reset">Start over</button></fieldset></form>
+<output id="result" aria-live="polite"></output>
+<script>
+const products = [
+ {name:'Linen tops', cost:18, price:42, demand:[12,4,6]},
+ {name:'Denim jackets', cost:35, price:78, demand:[3,7,10]},
+ {name:'Canvas totes', cost:10, price:24, demand:[10,6,7]}
+];
+const form = document.querySelector('#order');
+const result = document.querySelector('#result');
+const weather = document.querySelector('#weather');
+const inputs = products.map(product => {
+ const label = document.createElement('label');
+ label.textContent = product.name + ' · buy $' + product.cost + ' / sell $' + product.price + ' · quantity ';
+ const input = document.createElement('input');
+ Object.assign(input,{type:'number',min:0,max:50,step:1,value:0,defaultValue:'0',required:true});
+ label.append(input);
+ document.querySelector('#items').append(label);
+ return input;
+});
+function cost() {return products.reduce((sum,p,i)=>sum+p.cost*Number(inputs[i].value),0);}
+function preview() {
+ const left=500-cost();
+ document.querySelector('#budget').textContent=left>=0?'Budget remaining: $'+left:'Over budget by $'+(-left);
+ result.textContent='';
+}
+form.addEventListener('input',preview);
+form.addEventListener('reset',()=>requestAnimationFrame(preview));
+form.addEventListener('submit',event=>{
+ event.preventDefault();
+ const spend=cost();
+ if(spend===0 || spend>500) {result.textContent=spend===0?'Order at least one piece.':'Reduce the order to fit your $500 budget.';return;}
+ let revenue=0;
+ const rows=products.map((p,i)=>{
+  const ordered=Number(inputs[i].value);
+  const demand=p.demand[weather.selectedIndex];
+  const sold=Math.min(ordered,demand);
+  revenue+=sold*p.price;
+  return p.name+': sold '+sold+' of '+ordered+'; '+(demand-sold)+' missed sales.';
+ });
+ const net=revenue-spend;
+ result.textContent='Weekend '+(net>=0?'profit: $':'loss: $')+Math.abs(net)+'. Revenue: $'+revenue+'. Inventory cost: $'+spend+'. '+rows.join(' ');
+});
+preview();
+</script></body></html>
